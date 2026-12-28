@@ -19,6 +19,15 @@
 <section class="card hidden" id="meds"><h2>ওষুধের তথ্য / Medicine Details</h2><div id="rows"></div><button class="btn light" id="add">+ ওষুধ যোগ করুন / Add Medicine</button><div class="field" style="margin-top:15px"><label>ডাক্তারের পরামর্শ / Doctor's Advice</label><textarea id="advice"></textarea></div><div class="field"><label>আবার কবে আসতে হবে / Follow-up Date</label><input id="follow" type="date"></div><div class="field"><label>চিকিৎসকের নাম / Clinician Name</label><input id="doctor"></div><button class="btn" id="save">প্রেসক্রিপশন তৈরি করুন / Create Prescription</button></section></div>
 <section class="card hidden" id="result"><div class="actions"><button class="btn" onclick="window.print()">PDF ডাউনলোড / Print or Save PDF</button><button class="btn light" id="edit">সম্পাদনা / Edit</button></div><div class="paper" id="paper"></div></section></main>
 <script>
+(function(){
+  function openMainPage(){
+    var splash=document.getElementById("splash");
+    if(splash){splash.classList.add("hide");setTimeout(function(){if(splash.parentNode)splash.parentNode.removeChild(splash);},700);}
+  }
+  if(document.readyState==="complete"){setTimeout(openMainPage,1800);}
+  else {window.addEventListener("load",function(){setTimeout(openMainPage,1800);});}
+  setTimeout(openMainPage,4500);
+})();
 const $=x=>document.getElementById(x);$("date").value=new Date().toISOString().slice(0,10);let en=false;$("lang").onclick=()=>{en=!en;$("lang").textContent=en?"বাংলা":"English";document.documentElement.lang=en?"en":"bn"};
 function add(){let d=document.createElement("div");d.className="med";d.innerHTML='<div class="field"><label>ওষুধের নাম / Medicine Name</label><input class="n"></div><div class="grid"><div class="field"><label>পাওয়ার / Strength</label><input class="s"></div><div class="field"><label>দিনে কতবার / Frequency</label><input class="f"></div><div class="field"><label>খাবারের আগে/পরে / Timing</label><input class="t"></div><div class="field"><label>কত দিন / Duration</label><input class="d"></div></div><div class="field"><label>সেবনবিধি / Instructions</label><input class="i"></div><button class="btn light remove">বাদ দিন / Remove</button>';d.querySelector(".remove").onclick=()=>d.remove();$("rows").append(d)}
 $("submit").onclick=()=>{if(!$("problem").value.trim()){alert("রোগীর সমস্যা লিখুন");return}$("meds").classList.remove("hidden");$("meds").scrollIntoView({behavior:"smooth"})};$("add").onclick=add;add();
