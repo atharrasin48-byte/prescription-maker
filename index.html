@@ -32,17 +32,26 @@ const $=x=>document.getElementById(x);$("date").value=new Date().toISOString().s
 $("submit").onclick=()=>{
  const problem=$("problem");
  if(!problem || !problem.value.trim()){alert("আগে রোগীর সমস্যাটি লিখুন / Please enter the problem first");return;}
+ const text=problem.value.trim().toLowerCase();
+ let demoName="DemoCare-X (কাল্পনিক ডেমো)";
+ let category="সাধারণ ডেমো ক্যাটাগরি";
+ if(/মাথা|head|migraine/.test(text)){demoName="HeadEase-Q (সম্পূর্ণ কাল্পনিক)";category="মাথা-সংক্রান্ত অভিযোগের ডেমো শ্রেণি";}
+ else if(/কাশি|গলা|সর্দি|ঠান্ডা|cough|cold|throat/.test(text)){demoName="BreatheBright-Z (সম্পূর্ণ কাল্পনিক)";category="শ্বাসতন্ত্র-সংক্রান্ত অভিযোগের ডেমো শ্রেণি";}
+ else if(/পেট|বমি|ডায়রিয়া|ডায়রিয়া|stomach|vomit|diarr/.test(text)){demoName="TummyCloud-R (সম্পূর্ণ কাল্পনিক)";category="পেট-সংক্রান্ত অভিযোগের ডেমো শ্রেণি";}
+ else if(/জ্বর|fever/.test(text)){demoName="FeverFable-M (সম্পূর্ণ কাল্পনিক)";category="জ্বরের অভিযোগের ডেমো শ্রেণি";}
  const demo={
-  demoName:"DemoCare-X (কাল্পনিক / Fictional)",
-  demoStrength:"শুধু ডেমো / Demo only",
-  demoFrequency:"প্রযোজ্য নয় / Not applicable",
-  demoTiming:"প্রযোজ্য নয় / Not applicable",
-  demoDuration:"প্রযোজ্য নয় / Not applicable",
-  demoInstructions:"এটি কাল্পনিক নমুনা; বাস্তবে ব্যবহার করবেন না। / Fictional sample only; not for real use."
+  demoName:demoName,
+  demoStrength:"ডেমো তথ্য — বাস্তব পাওয়ার নয়",
+  demoFrequency:"নির্ধারিত নয় — বাস্তব সময়সূচি নয়",
+  demoTiming:"নির্ধারিত নয় — বাস্তব নির্দেশনা নয়",
+  demoDuration:"নির্ধারিত নয় — বাস্তব মেয়াদ নয়",
+  demoInstructions:"শুধু কাল্পনিক UI নমুনা। বাস্তবে ব্যবহারযোগ্য ওষুধ বা চিকিৎসার নির্দেশনা নয়।"
  };
  Object.entries(demo).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=value;});
+ const advice=document.getElementById("advice");
+ if(advice)advice.value="ডেমো বিশ্লেষণ: "+category+"। আপনার লেখা: "+problem.value.trim()+"। এটি কোনো রোগ নির্ণয় বা চিকিৎসার পরামর্শ নয়; বাস্তব চিকিৎসার জন্য চিকিৎসকের সঙ্গে কথা বলুন।";
  const status=document.getElementById("submitStatus");
- if(status)status.textContent="ডেমো তথ্য দেখানো হয়েছে / Demo information displayed.";
+ if(status)status.textContent="ডেমো বিশ্লেষণ ও কাল্পনিক নমুনা দেখানো হয়েছে / Demo analysis displayed.";
  $("meds").scrollIntoView({behavior:"smooth",block:"start"});
 };
 $("save").onclick=()=>{const esc=s=>String(s||"—").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));const ms=[["DemoCare-X (কাল্পনিক)","ডেমো পাওয়ার","ডেমো সময়সূচি","ডেমো সময়","ডেমো মেয়াদ","শুধু নমুনা; বাস্তবে ব্যবহার নয়"]];$("paper").innerHTML='<h1>✚ PRESCRIPTION</h1><p style="text-align:center">ডিজিটাল প্রেসক্রিপশন / Digital Prescription</p><div class="line"></div><div class="pgrid"><div><b>নাম / Name:</b> '+esc($("name").value)+'</div><div><b>বয়স / Age:</b> '+esc($("age").value)+'</div><div><b>তারিখ / Date:</b> '+esc($("date").value)+'</div><div><b>লিঙ্গ / Gender:</b> '+esc($("gender").value)+'</div><div style="grid-column:1/-1"><b>ঠিকানা / Address:</b> '+esc($("address").value)+'</div></div><div class="line"></div><b>রোগীর সমস্যা / Patient Problem</b><p>'+esc($("problem").value)+'</p><b>ওষুধ / Medicines</b><table><tr><th>ওষুধ</th><th>পাওয়ার</th><th>বার</th><th>সময়</th><th>মেয়াদ</th><th>নির্দেশনা</th></tr>'+(ms.length?ms.map(m=>'<tr>'+m.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join(""):'<tr><td colspan="6">চিকিৎসকের অনুমোদনের অপেক্ষায় / Awaiting clinician approval</td></tr>')+'</table><p><b>ডাক্তারের পরামর্শ:</b><br>'+esc($("advice").value)+'</p><p><b>ফলো-আপ:</b> '+esc($("follow").value)+'</p><div class="sign"><span>রোগীর স্বাক্ষর</span><span>চিকিৎসক: '+esc($("doctor").value)+'<br><br>স্বাক্ষর</span></div><div class="line"></div><small>কাল্পনিক ডেমো প্রেসক্রিপশন—বাস্তব চিকিৎসা বা ওষুধের নির্দেশনা নয়।</small>';$("result").classList.remove("hidden");$("result").scrollIntoView({behavior:"smooth"})};$("edit").onclick=()=>$("result").classList.add("hidden");
